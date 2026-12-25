@@ -1,4 +1,4 @@
-# Passport Photo 📸
+# LahLah Passport Photo 📸
 
 > Passport photos, right the first time: checked against official rules, cropped to an official size and laid out on a 4×6 print. **100% on-device.**
 
@@ -7,19 +7,21 @@
 ![SwiftUI](https://img.shields.io/badge/UI-SwiftUI-0A84FF?logo=swift)
 ![Vision](https://img.shields.io/badge/Apple-Vision-black?logo=apple)
 ![License](https://img.shields.io/badge/license-MIT-green)
-[![App Store](https://img.shields.io/badge/App%20Store-Download-0D96F6?logo=apple)](https://apps.apple.com/us/app/tertiary-passport-photo/id6782430909)
+[![App Store](https://img.shields.io/badge/App%20Store-Download-0D96F6?logo=apple)](https://apps.apple.com/app/id6782430909)
 
 <p align="center">
-  <a href="https://apps.apple.com/us/app/tertiary-passport-photo/id6782430909">
+  <a href="https://apps.apple.com/app/id6782430909">
     <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" height="48" />
   </a>
 </p>
 
 <p align="center">
-  <img src="screenshot.png" alt="Passport Photo: home screen" width="300" />
+  <img src="screenshot.png" alt="LahLah Passport Photo: home screen" width="300" />
 </p>
 
-> 📲 **Now available on the App Store** — [Tertiary Passport Photo](https://apps.apple.com/us/app/tertiary-passport-photo/id6782430909)
+> 📲 **Now available on the App Store** — [LahLah Passport Photo](https://apps.apple.com/app/id6782430909)
+
+Formerly **Tertiary Passport Photo**. The Android app is at [`lahlahpassportphotoapp_android`](https://github.com/alfredang/lahlahpassportphotoapp_android).
 
 ## ✨ Features
 
@@ -87,8 +89,8 @@ For countries that reject edited photos (and whenever "Replace background with w
 ### Build & Run
 
 ```bash
-git clone https://github.com/alfredang/passportphoto.git
-cd passportphoto
+git clone https://github.com/alfredang/lahlahpassportphotoapp.git
+cd lahlahpassportphotoapp
 
 # Generate the Xcode project from project.yml
 xcodegen generate
@@ -104,7 +106,7 @@ Then select a simulator or your device and press **⌘R**.
 ## 📁 Project Structure
 
 ```
-passportphoto/
+lahlahpassportphotoapp/
 ├── project.yml                      # XcodeGen project definition
 ├── Sources/
 │   ├── PassportPhotoApp.swift       # App entry point
@@ -123,13 +125,24 @@ passportphoto/
 │   └── Theme.swift                  # Design tokens & button styles
 ├── Resources/
 │   └── Assets.xcassets              # App icon & accent color
+├── scripts/icon/make_icon.swift     # Draws the app icon (iOS, Android and Google Play)
 ├── CHANGELOG.md                     # Release notes (source of truth for What's New)
 └── PRIVACY.md                       # Privacy policy (on-device, no data collection)
 ```
 
+## 🎨 App Icon
+
+The icon belongs to the LahLah family: cream paper, a white disc, an ember ring and a passport photo. It is drawn by [`scripts/icon/make_icon.swift`](scripts/icon/make_icon.swift), which also writes the Android and Google Play icons when the Android repo sits at `../../Android/lahlahpassportphotoapp`. Edit the script, not the PNGs:
+
+```bash
+swift scripts/icon/make_icon.swift
+```
+
+> The Xcode project, target and bundle ID keep the original `PassportPhoto` name, so installed copies update in place.
+
 ## 🔒 Privacy
 
-Passport Photo never sends your images anywhere. Capture, checks, background removal, cropping, and export all happen locally on your device. See [PRIVACY.md](PRIVACY.md) and the Tertiary Infotech [privacy policy](https://www.tertiaryinfotech.com/privacy) and [terms](https://www.tertiaryinfotech.com/terms).
+LahLah Passport Photo never sends your images anywhere. Capture, checks, background removal, cropping, and export all happen locally on your device. See [PRIVACY.md](PRIVACY.md) and the Tertiary Infotech [privacy policy](https://www.tertiaryinfotech.com/privacy) and [terms](https://www.tertiaryinfotech.com/terms).
 
 ## 📄 License
 

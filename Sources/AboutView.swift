@@ -5,7 +5,8 @@ struct AboutView: View {
 
     private let developer = "Tertiary Infotech Academy Pte Ltd"
     private let website = URL(string: "https://www.tertiaryinfotech.com/")!
-    private let privacyURL = URL(string: "https://github.com/alfredang/passportphoto/blob/main/PRIVACY.md")!
+    private let privacyURL = URL(string: "https://www.tertiaryinfotech.com/privacy")!
+    private let termsURL = URL(string: "https://www.tertiaryinfotech.com/terms")!
 
     var body: some View {
         NavigationStack {
@@ -28,9 +29,9 @@ struct AboutView: View {
 
     private var appCard: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Passport Photo")
+            Text("LahLah Passport Photo")
                 .font(.title2.bold())
-            Text("Turn a selfie into a clean, compliant passport photo. Passport Photo removes the background, filters out distractions, and crops your photo to the official size for your chosen country — all processed privately on your device.")
+            Text("Turn a selfie into a clean, compliant passport photo. LahLah Passport Photo removes the background, filters out distractions, and crops your photo to the official size for your chosen country — all processed privately on your device.")
                 .font(.subheadline)
                 .foregroundStyle(Theme.secondaryText)
         }
@@ -88,10 +89,13 @@ struct AboutView: View {
                 .font(.headline)
                 .foregroundStyle(Theme.secondaryText)
             VStack(alignment: .leading, spacing: 12) {
-                Text("Your photos never leave your device. Passport Photo has no accounts and collects no data — capture, background removal, and cropping all happen on-device.")
+                Text("Your photos never leave your device. LahLah Passport Photo has no accounts and collects no data — capture, background removal, and cropping all happen on-device.")
                     .font(.subheadline)
                     .foregroundStyle(Theme.secondaryText)
                 Button("View Privacy Policy") { openURL(privacyURL) }
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(Theme.accent)
+                Button("View Terms of Use") { openURL(termsURL) }
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(Theme.accent)
             }

@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Passport Photo</string>
+	<string>LahLah Passport Photo</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIconName</key>
@@ -29,11 +29,11 @@
 		<string>whatsapp</string>
 	</array>
 	<key>NSCameraUsageDescription</key>
-	<string>Passport Photo uses the camera so you can take a selfie that is converted into a compliant passport photo.</string>
+	<string>LahLah Passport Photo uses the camera so you can take a selfie that is converted into a compliant passport photo.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Passport Photo saves your finished passport photo to your photo library.</string>
+	<string>LahLah Passport Photo saves your finished passport photo to your photo library.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Passport Photo needs access to your photo library to import a selfie.</string>
+	<string>LahLah Passport Photo needs access to your photo library to import a selfie.</string>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UISupportedInterfaceOrientations</key>

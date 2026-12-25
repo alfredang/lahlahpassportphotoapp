@@ -1,7 +1,13 @@
 # Changelog
 
-All notable changes to the Passport Photo iOS app are documented here.
+All notable changes to the LahLah Passport Photo iOS app (Tertiary Passport Photo until 1.2.0) are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com).
+
+## [1.3.0] - 2026-12-25 - build 5
+
+### Changed
+- Tertiary Passport Photo is now LahLah Passport Photo, with a new icon that matches the LahLah family of apps. Everything else works as before, and your saved photos stay where they are.
+- The About tab now links to our privacy policy and terms of use.
 
 ## [1.2.0] - 2026-12-04 - build 4
 

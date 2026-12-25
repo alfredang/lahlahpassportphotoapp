@@ -1,14 +1,14 @@
-# Privacy Policy — Passport Photo
+# Privacy Policy — LahLah Passport Photo
 
 _Last updated: 21 June 2026_
 
-Passport Photo is designed to protect your privacy. **All photo processing happens entirely on your device.**
+LahLah Passport Photo is designed to protect your privacy. **All photo processing happens entirely on your device.**
 
 ## Information We Collect
 
 **We do not collect, store, transmit, or share any personal data.**
 
-- Passport Photo has **no user accounts** and **no login**.
+- LahLah Passport Photo has **no user accounts** and **no login**.
 - Photos you capture or import are processed **on-device** using Apple's Vision and Core Image frameworks.
 - Your images are **never uploaded** to any server and are **not** sent to us or any third party.
 - We do **not** use analytics, advertising, or tracking SDKs.

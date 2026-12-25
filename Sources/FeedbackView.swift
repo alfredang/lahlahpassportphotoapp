@@ -50,7 +50,7 @@ struct FeedbackView: View {
     }
 
     private func openWhatsApp() {
-        let text = "Hi, I have feedback about the Passport Photo app:"
+        let text = "Hi, I have feedback about the LahLah Passport Photo app:"
         let encoded = text.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
         // Prefer the WhatsApp app, fall back to the universal wa.me link.
         if let appURL = URL(string: "whatsapp://send?phone=\(whatsAppNumber)&text=\(encoded)"),

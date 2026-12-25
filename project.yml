@@ -6,8 +6,8 @@ options:
   createIntermediateGroups: true
 settings:
   base:
-    MARKETING_VERSION: "1.2.0"
-    CURRENT_PROJECT_VERSION: "4"
+    MARKETING_VERSION: "1.3.0"
+    CURRENT_PROJECT_VERSION: "5"
     DEVELOPMENT_TEAM: "GU9WTSTX9M"
     SWIFT_VERSION: "5.0"
     GENERATE_INFOPLIST_FILE: NO
@@ -22,7 +22,7 @@ targets:
     info:
       path: Sources/Info.plist
       properties:
-        CFBundleDisplayName: Passport Photo
+        CFBundleDisplayName: LahLah Passport Photo
         CFBundleIconName: AppIcon
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
@@ -31,9 +31,9 @@ targets:
           - whatsapp
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
-        NSCameraUsageDescription: "Passport Photo uses the camera so you can take a selfie that is converted into a compliant passport photo."
-        NSPhotoLibraryUsageDescription: "Passport Photo needs access to your photo library to import a selfie."
-        NSPhotoLibraryAddUsageDescription: "Passport Photo saves your finished passport photo to your photo library."
+        NSCameraUsageDescription: "LahLah Passport Photo uses the camera so you can take a selfie that is converted into a compliant passport photo."
+        NSPhotoLibraryUsageDescription: "LahLah Passport Photo needs access to your photo library to import a selfie."
+        NSPhotoLibraryAddUsageDescription: "LahLah Passport Photo saves your finished passport photo to your photo library."
         ITSAppUsesNonExemptEncryption: false
     settings:
       base:
