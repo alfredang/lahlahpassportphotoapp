@@ -4,13 +4,18 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct ResultView: View {
-    let image: UIImage
-    let checks: [PhotoCheck]
-    let spec: PhotoSpec
-    let replaceBackground: Bool
-    let onRetake: () -> Void
-    let onChangeSpec: (PhotoSpec) -> Void
-    let onChangeBackground: (Bool) -> Void
+    /// The last button: Start Over for a new photo, Delete for one in the Photo tab.
+    enum Ending {
+        case startOver(() -> Void)
+        case delete(() -> Void)
+    }
+
+    @ObservedObject var session: PhotoSession
+    let ending: Ending
+
+    private var image: UIImage { session.result?.image ?? UIImage() }
+    private var checks: [PhotoCheck] { session.result?.checks ?? [] }
+    private var spec: PhotoSpec { session.spec }
 
     enum Output: String, CaseIterable, Identifiable {
         case single = "Single photo"
@@ -22,6 +27,9 @@ struct ResultView: View {
     @State private var sheetCount: Int = 2
     @State private var saveState: SaveState = .idle
     @State private var shareURL: URL?
+    @State private var showEditor = false
+    @State private var confirmDelete = false
+    @Environment(\.horizontalSizeClass) private var widthClass
 
     enum SaveState: Equatable { case idle, saving, saved, failed(String) }
 
@@ -36,19 +44,32 @@ struct ResultView: View {
     var body: some View {
         let current = outputImage
         ScrollView {
-            VStack(spacing: 24) {
-                photoCard(current)
-                checkCard
-                outputPicker
-                specSwitcher
-                BackgroundToggle(replaceBackground: Binding(
-                    get: { replaceBackground },
-                    set: { onChangeBackground($0) }
-                ), spec: spec)
-                saveButtons(current)
+            Group {
+                if widthClass == .regular {
+                    // iPad: the photo and what to do with it on the left, checks and choices on the right.
+                    HStack(alignment: .top, spacing: 28) {
+                        VStack(spacing: 24) { photoCard(current); editButton; saveButtons(current) }
+                        VStack(spacing: 24) { checkCard; outputPicker; specSwitcher; backgroundToggle }
+                    }
+                } else {
+                    VStack(spacing: 24) {
+                        photoCard(current)
+                        editButton
+                        checkCard
+                        outputPicker
+                        specSwitcher
+                        backgroundToggle
+                        saveButtons(current)
+                    }
+                }
             }
             .padding()
+            .readableWidth(960)
         }
+        .overlay {
+            if session.isProcessing { ProcessingOverlay() }
+        }
+        .fullScreenCover(isPresented: $showEditor) { PhotoEditorView(session: session) }
         .onAppear {
             sheetCount = PrintSheet.defaultCount(for: spec)
         }
@@ -65,6 +86,21 @@ struct ResultView: View {
         )) {
             if let shareURL { ShareSheet(items: [shareURL]) }
         }
+    }
+
+    private var backgroundToggle: some View {
+        BackgroundToggle(replaceBackground: Binding(
+            get: { session.replaceBackground },
+            set: { session.setReplaceBackground($0) }
+        ), spec: spec)
+    }
+
+    private var editButton: some View {
+        Button { showEditor = true } label: {
+            Label("Crop, Filters & Background", systemImage: "slider.horizontal.3")
+        }
+        .buttonStyle(SecondaryButtonStyle())
+        .disabled(session.prepared == nil)
     }
 
     private func photoCard(_ current: UIImage) -> some View {
@@ -200,7 +236,7 @@ struct ResultView: View {
             Menu {
                 Picker("Country", selection: Binding(
                     get: { spec },
-                    set: { onChangeSpec($0) }
+                    set: { session.choose($0) }
                 )) {
                     ForEach(PhotoSpec.all) { option in
                         Text("\(option.flag)  \(option.country) · \(option.detail)").tag(option)
@@ -240,12 +276,21 @@ struct ResultView: View {
             }
             .buttonStyle(SecondaryButtonStyle())
 
-            Button {
-                onRetake()
-            } label: {
-                Label("Start Over", systemImage: "arrow.counterclockwise")
+            switch ending {
+            case .startOver(let action):
+                Button(action: action) { Label("Start Over", systemImage: "arrow.counterclockwise") }
+                    .buttonStyle(SecondaryButtonStyle())
+            case .delete(let action):
+                Button { confirmDelete = true } label: {
+                    Label("Delete Photo", systemImage: "trash").foregroundStyle(.red)
+                }
+                .buttonStyle(SecondaryButtonStyle())
+                .confirmationDialog("Delete this photo?", isPresented: $confirmDelete, titleVisibility: .visible) {
+                    Button("Delete Photo", role: .destructive, action: action)
+                } message: {
+                    Text("Copies saved to your photo library stay there.")
+                }
             }
-            .buttonStyle(SecondaryButtonStyle())
 
             if case .failed(let message) = saveState {
                 Text(message)

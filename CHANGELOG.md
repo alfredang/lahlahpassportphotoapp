@@ -3,6 +3,18 @@
 All notable changes to the LahLah Passport Photo iOS app (Tertiary Passport Photo until 1.2.0) are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com).
 
+## [1.4.0] - 2026-12-26 - build 7
+
+### Added
+- Made for iPad: a full-screen layout in portrait and landscape, and a camera that follows the way you hold the iPad.
+- Photo tab: every photo you make is kept here, on your device only, so you can open, edit, save, share or print it again.
+- Crop, filters and background: move, zoom and straighten any photo, choose a filter, or replace the background with white. You can change or undo an edit at any time. The app warns you when a country does not accept edited photos.
+- Settings: light, dark or system theme, default country, whether photos are kept, and delete all photos.
+
+### Changed
+- New warm look in the LahLah colors. The tabs are now Create, Photo, Feedback and Settings.
+- Tertiary Passport Photo is now LahLah Passport Photo, with a new icon.
+
 ## [1.3.0] - 2026-12-25 - build 5
 
 ### Changed

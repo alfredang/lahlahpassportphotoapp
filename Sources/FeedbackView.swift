@@ -35,6 +35,7 @@ struct FeedbackView: View {
                         Label("Chat on WhatsApp", systemImage: "message.fill")
                     }
                     .buttonStyle(PrimaryButtonStyle())
+                    .frame(maxWidth: 440)
                     .padding(.horizontal, 24)
 
                     Text("+65 8866 6375")

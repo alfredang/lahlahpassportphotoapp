@@ -6,8 +6,8 @@ options:
   createIntermediateGroups: true
 settings:
   base:
-    MARKETING_VERSION: "1.3.0"
-    CURRENT_PROJECT_VERSION: "5"
+    MARKETING_VERSION: "1.4.0"
+    CURRENT_PROJECT_VERSION: "7"
     DEVELOPMENT_TEAM: "GU9WTSTX9M"
     SWIFT_VERSION: "5.0"
     GENERATE_INFOPLIST_FILE: NO
@@ -22,7 +22,7 @@ targets:
     info:
       path: Sources/Info.plist
       properties:
-        CFBundleDisplayName: LahLah Passport Photo
+        CFBundleDisplayName: LahLah Passport
         CFBundleIconName: AppIcon
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
@@ -31,6 +31,11 @@ targets:
           - whatsapp
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
         NSCameraUsageDescription: "LahLah Passport Photo uses the camera so you can take a selfie that is converted into a compliant passport photo."
         NSPhotoLibraryUsageDescription: "LahLah Passport Photo needs access to your photo library to import a selfie."
         NSPhotoLibraryAddUsageDescription: "LahLah Passport Photo saves your finished passport photo to your photo library."
@@ -40,6 +45,31 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.alfredang.passportphoto
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
-        TARGETED_DEVICE_FAMILY: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
         ENABLE_PREVIEWS: YES
         CODE_SIGN_STYLE: Automatic
+  PassportPhotoTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: PassportPhoto
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+  PassportPhotoUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: PassportPhoto
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  PassportPhoto:
+    build:
+      targets:
+        PassportPhoto: all
+    test:
+      targets: [PassportPhotoTests, PassportPhotoUITests]

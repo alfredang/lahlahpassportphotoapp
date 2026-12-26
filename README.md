@@ -2,7 +2,7 @@
 
 > Passport photos, right the first time: checked against official rules, cropped to an official size and laid out on a 4×6 print. **100% on-device.**
 
-![Platform](https://img.shields.io/badge/platform-iOS%2017%2B-blue)
+![Platform](https://img.shields.io/badge/platform-iOS%20%7C%20iPadOS%2017%2B-blue)
 ![Swift](https://img.shields.io/badge/Swift-5.9-orange?logo=swift)
 ![SwiftUI](https://img.shields.io/badge/UI-SwiftUI-0A84FF?logo=swift)
 ![Vision](https://img.shields.io/badge/Apple-Vision-black?logo=apple)
@@ -16,7 +16,8 @@
 </p>
 
 <p align="center">
-  <img src="screenshot.png" alt="LahLah Passport Photo: home screen" width="300" />
+  <img src="screenshot.png" alt="LahLah Passport Photo on iPhone: Create tab" width="250" />
+  <img src="screenshot-ipad.png" alt="LahLah Passport Photo on iPad: Create tab" width="407" />
 </p>
 
 > 📲 **Now available on the App Store** — [LahLah Passport Photo](https://apps.apple.com/app/id6782430909)
@@ -36,7 +37,11 @@ Formerly **Tertiary Passport Photo**. The Android app is at [`lahlahpassportphot
 - **Photo check** — every result is checked for one face, head level and facing the camera, eyes open and a neutral expression, head size and position, even lighting, and a plain, light background, with what to fix. Links to the official rules for Singapore, the US and the UK.
 - **Live camera coach** — a one-line hint (move closer, center your face, keep your head level, look straight at the camera) and a green oval when the pose is right.
 - **Save to Photos or Share** directly from the app.
-- **Feedback & About tabs** — message us on WhatsApp, view app/developer info.
+- **Photo tab** — every photo you make is kept on the device, so you can open, edit, save, share, print or delete it later.
+- **Crop, filters and background** — move, zoom and straighten, pick one of the filters, or switch background replacement on or off. Edits never touch the original, so they can be changed or undone. Filters change the person only, so a replaced background stays white.
+- **Settings** — light (default), dark or system theme, default country, whether photos are kept, delete all, privacy policy and terms.
+- **Feedback tab** — message us on WhatsApp.
+- **iPhone and iPad** — on iPad, two-column layouts in portrait and landscape, and the camera preview, photo and live coach follow the way the iPad is held.
 - **Privacy first** — every image is processed on-device. Nothing is uploaded.
 
 ## 📐 Supported Countries
@@ -110,19 +115,27 @@ lahlahpassportphotoapp/
 ├── project.yml                      # XcodeGen project definition
 ├── Sources/
 │   ├── PassportPhotoApp.swift       # App entry point
-│   ├── ContentView.swift            # Root tab bar + main photo flow + background switch
+│   ├── ContentView.swift            # Root tab bar + Create tab
 │   ├── HeroBanner.swift             # Home-screen banner with mock passport photos
 │   ├── CameraView.swift             # Camera UI + preview bridge + live hint
 │   ├── CameraManager.swift          # AVFoundation capture session + preview frames
 │   ├── LiveFaceCoach.swift          # Live pose coaching from camera frames
 │   ├── PassportPhotoProcessor.swift # Vision segmentation + crop engine
+│   ├── PhotoEdits.swift             # Crop, straighten and filter values, applied without changing the original
+│   ├── PhotoLibrary.swift           # Photos kept on the device (source, result and edits)
+│   ├── PhotoSession.swift           # One photo being made or edited
 │   ├── PhotoCheck.swift             # Face/pose/landmark detection + photo checklist
 │   ├── PrintSheet.swift             # 4×6 in print-sheet layout and rendering
 │   ├── PhotoSpec.swift              # Per-country sizes, edit policy and background rule
 │   ├── ResultView.swift             # Preview, photo check, single photo / 4×6 print, save (300 DPI) & share
-│   ├── AboutView.swift              # About tab (app + developer info)
+│   ├── PhotosView.swift             # Photo tab (all kept photos)
+│   ├── PhotoEditorView.swift        # Crop, filters and background editor
+│   ├── SettingsView.swift           # Settings tab (theme, default country, photos, privacy, about)
 │   ├── FeedbackView.swift           # Feedback tab (WhatsApp)
-│   └── Theme.swift                  # Design tokens & button styles
+│   ├── Theme.swift                  # LahLah Ember colours & button styles
+│   └── PrivacyInfo.xcprivacy        # Apple privacy manifest
+├── Tests/                           # Unit tests (crop maths, filters, library)
+├── UITests/                         # Walkthrough of every tab + App Store screenshots
 ├── Resources/
 │   └── Assets.xcassets              # App icon & accent color
 ├── scripts/icon/make_icon.swift     # Draws the app icon (iOS, Android and Google Play)

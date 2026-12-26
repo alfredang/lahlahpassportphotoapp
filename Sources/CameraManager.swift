@@ -17,6 +17,14 @@ final class CameraManager: NSObject, ObservableObject {
     private let videoQueue = DispatchQueue(label: "com.alfredang.passportphoto.coach")
     private let coach = LiveFaceCoach()
 
+    /// The on-screen preview. Set by the view; its rotation follows the screen (iPad rotates, iPhone stays upright).
+    weak var previewLayer: AVCaptureVideoPreviewLayer? { didSet { followRotation() } }
+    private var device: AVCaptureDevice? { didSet { followRotation() } }
+    private var rotation: AVCaptureDevice.RotationCoordinator?
+    private var rotationWatch: NSKeyValueObservation?
+    /// How far to turn the sensor image so it is upright on screen. 90 on an upright iPhone.
+    private var rotationAngle: CGFloat = 90
+
     override init() {
         super.init()
         coach.onGuidance = { [weak self] g in
@@ -44,6 +52,10 @@ final class CameraManager: NSObject, ObservableObject {
             guard let self else { return }
             self.session.beginConfiguration()
             self.session.sessionPreset = .photo
+            // iPad: keep the camera running when the app shares the screen with another.
+            if self.session.isMultitaskingCameraAccessSupported {
+                self.session.isMultitaskingCameraAccessEnabled = true
+            }
 
             self.session.inputs.forEach { self.session.removeInput($0) }
 
@@ -70,7 +82,31 @@ final class CameraManager: NSObject, ObservableObject {
             }
             self.session.commitConfiguration()
             self.start()
-            Task { @MainActor in self.status = .configured }
+            Task { @MainActor in
+                self.device = device
+                self.status = .configured
+            }
+        }
+    }
+
+    /// Asks the system for the angle, because the front camera is on a different edge on some iPads.
+    private func followRotation() {
+        rotationWatch = nil
+        rotation = nil
+        guard let device, let previewLayer else { return }
+        let coordinator = AVCaptureDevice.RotationCoordinator(device: device, previewLayer: previewLayer)
+        rotation = coordinator
+        rotationWatch = coordinator.observe(\.videoRotationAngleForHorizonLevelPreview, options: [.initial, .new]) { [weak self] coordinator, _ in
+            let angle = coordinator.videoRotationAngleForHorizonLevelPreview
+            Task { @MainActor in self?.turn(to: angle) }
+        }
+    }
+
+    private func turn(to angle: CGFloat) {
+        rotationAngle = angle
+        coach.rotationAngle = angle
+        if let connection = previewLayer?.connection, connection.isVideoRotationAngleSupported(angle) {
+            connection.videoRotationAngle = angle
         }
     }
 
@@ -94,8 +130,12 @@ final class CameraManager: NSObject, ObservableObject {
     }
 
     func capture() {
+        let angle = rotationAngle
         sessionQueue.async { [weak self] in
             guard let self else { return }
+            if let connection = self.output.connection(with: .video), connection.isVideoRotationAngleSupported(angle) {
+                connection.videoRotationAngle = angle
+            }
             let settings = AVCapturePhotoSettings()
             settings.photoQualityPrioritization = .quality
             self.output.capturePhoto(with: settings, delegate: self)

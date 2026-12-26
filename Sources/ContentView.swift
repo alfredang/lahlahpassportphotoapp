@@ -1,52 +1,71 @@
 import PhotosUI
 import SwiftUI
 
-/// Root tab bar: the photo maker, Feedback (WhatsApp), and About.
+/// Root tab bar: Create, Photo, Feedback and Settings.
 struct ContentView: View {
+    enum Tab: Hashable { case create, photo, feedback, settings }
+
+    @State private var tab = Tab.create
+    @StateObject private var library: PhotoLibrary
+    @StateObject private var session: PhotoSession
+
+    init() {
+        let library = PhotoLibrary()
+        let country = UserDefaults.standard.string(forKey: SettingKey.defaultCountry)
+        let spec = PhotoSpec.all.first { $0.id == country } ?? .default
+        _library = StateObject(wrappedValue: library)
+        _session = StateObject(wrappedValue: PhotoSession(library: library, spec: spec))
+    }
+
     var body: some View {
-        TabView {
-            MakePhotoView()
-                .tabItem { Label("Photo", systemImage: "camera.viewfinder") }
+        TabView(selection: $tab) {
+            CreateView(session: session)
+                .tabItem { Label("Create", systemImage: "camera.viewfinder") }
+                .tag(Tab.create)
+            PhotosView(library: library, createSession: session, onCreate: { tab = .create })
+                .tabItem { Label("Photo", systemImage: "photo.on.rectangle") }
+                .tag(Tab.photo)
             FeedbackView()
                 .tabItem { Label("Feedback", systemImage: "message") }
-            AboutView()
-                .tabItem { Label("About", systemImage: "info.circle") }
+                .tag(Tab.feedback)
+            SettingsView(library: library, onDeleteAll: {
+                if session.savedID != nil { session.clear() }
+                library.deleteAll()
+            })
+            .tabItem { Label("Settings", systemImage: "gearshape") }
+            .tag(Tab.settings)
         }
         .tint(Theme.accent)
     }
 }
 
 /// The main passport-photo creation flow.
-struct MakePhotoView: View {
-    @State private var sourceImage: UIImage?
-    @State private var result: ProcessedPhoto?
-    @State private var spec: PhotoSpec = .default
-    @State private var isProcessing = false
-    @State private var errorMessage: String?
+struct CreateView: View {
+    @ObservedObject var session: PhotoSession
+    @AppStorage(SettingKey.defaultCountry) private var defaultCountry = PhotoSpec.default.id
     @State private var showCamera = false
     @State private var pickerItem: PhotosPickerItem?
-    /// Off = keep the photo's own background, with no digital edits. Defaults to the
-    /// country's rule: off for countries that reject altered photos (US, UK, Singapore...).
-    @State private var replaceBackground = PhotoSpec.default.allowsBackgroundReplacement
-
-    private let processor = PassportPhotoProcessor()
+    @Environment(\.horizontalSizeClass) private var widthClass
 
     var body: some View {
         NavigationStack {
             ZStack {
                 Theme.background.ignoresSafeArea()
-                content
+                if session.result != nil {
+                    ResultView(session: session, ending: .startOver(session.clear))
+                } else {
+                    startScreen
+                }
             }
-            .navigationTitle(result == nil ? "" : "Your Passport Photo")
+            .navigationTitle(session.result == nil ? "" : "Your Passport Photo")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar(result == nil ? .hidden : .visible, for: .navigationBar)
+            .toolbar(session.result == nil ? .hidden : .visible, for: .navigationBar)
         }
         .fullScreenCover(isPresented: $showCamera) {
             CaptureView(
                 onCapture: { image in
                     showCamera = false
-                    sourceImage = image
-                    process(image)
+                    session.start(image)
                 },
                 onPickLibrary: { showCamera = false }
             )
@@ -56,66 +75,54 @@ struct MakePhotoView: View {
             Task {
                 if let data = try? await newItem.loadTransferable(type: Data.self),
                    let image = UIImage(data: data) {
-                    sourceImage = image
-                    process(image)
+                    session.start(image)
+                } else {
+                    session.errorMessage = ProcessingError.invalidImage.localizedDescription
                 }
                 pickerItem = nil
             }
         }
-        .alert("Couldn't Process Photo", isPresented: Binding(
-            get: { errorMessage != nil },
-            set: { if !$0 { errorMessage = nil } }
-        )) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text(errorMessage ?? "")
+        .onChange(of: defaultCountry) { _, id in
+            // A new default applies to the next photo, not to one already on screen.
+            if session.source == nil, let spec = PhotoSpec.all.first(where: { $0.id == id }) { session.choose(spec) }
         }
-    }
-
-    @ViewBuilder
-    private var content: some View {
-        if let result {
-            ResultView(
-                image: result.image,
-                checks: result.checks,
-                spec: spec,
-                replaceBackground: replaceBackground,
-                onRetake: reset,
-                onChangeSpec: { newSpec in
-                    spec = newSpec
-                    replaceBackground = newSpec.allowsBackgroundReplacement
-                    if let sourceImage { process(sourceImage) }
-                },
-                onChangeBackground: { replace in
-                    replaceBackground = replace
-                    if let sourceImage { process(sourceImage) }
-                }
-            )
-            .overlay {
-                if isProcessing { processingOverlay }
-            }
-        } else {
-            startScreen
+        #if DEBUG
+        .task {
+            if let image = DemoPortrait.takeOnce() { session.start(image) }
         }
+        #endif
+        .processingAlert(session)
     }
 
     private var startScreen: some View {
         ScrollView {
             VStack(spacing: 28) {
                 HeroBanner()
-                countryPicker
-                BackgroundToggle(replaceBackground: $replaceBackground, spec: spec)
-                actionButtons
-                tips
+                if widthClass == .regular {
+                    HStack(alignment: .top, spacing: 28) {
+                        VStack(spacing: 28) { countryPicker; backgroundToggle }
+                        VStack(spacing: 28) { actionButtons; tips }
+                    }
+                } else {
+                    countryPicker
+                    backgroundToggle
+                    actionButtons
+                    tips
+                }
             }
             .padding()
+            .readableWidth(900)
         }
         .overlay {
-            if isProcessing { processingOverlay }
+            if session.isProcessing { ProcessingOverlay() }
         }
-        .onChange(of: spec) { _, newSpec in
-            replaceBackground = newSpec.allowsBackgroundReplacement
-        }
+    }
+
+    private var backgroundToggle: some View {
+        BackgroundToggle(replaceBackground: Binding(
+            get: { session.replaceBackground },
+            set: { session.setReplaceBackground($0) }
+        ), spec: session.spec)
     }
 
     private var countryPicker: some View {
@@ -123,17 +130,17 @@ struct MakePhotoView: View {
             Text("Country")
                 .font(.headline)
             Menu {
-                Picker("Country", selection: $spec) {
+                Picker("Country", selection: Binding(get: { session.spec }, set: { session.choose($0) })) {
                     ForEach(PhotoSpec.all) { option in
                         Text("\(option.flag)  \(option.country) · \(option.detail)").tag(option)
                     }
                 }
             } label: {
                 HStack {
-                    Text(spec.flag).font(.title2)
+                    Text(session.spec.flag).font(.title2)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(spec.country).font(.body.weight(.medium))
-                        Text("Passport photo · \(spec.detail)")
+                        Text(session.spec.country).font(.body.weight(.medium))
+                        Text("Passport photo · \(session.spec.detail)")
                             .font(.caption).foregroundStyle(Theme.secondaryText)
                     }
                     Spacer()
@@ -182,37 +189,36 @@ struct MakePhotoView: View {
             Text(text).font(.subheadline).foregroundStyle(Theme.secondaryText)
         }
     }
+}
 
-    private var processingOverlay: some View {
+/// Dims the screen while a photo is being made.
+struct ProcessingOverlay: View {
+    var body: some View {
         ZStack {
             Color.black.opacity(0.35).ignoresSafeArea()
             VStack(spacing: 16) {
-                ProgressView().controlSize(.large).tint(.white)
+                ProgressView().controlSize(.large)
                 Text("Creating your passport photo…")
                     .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.white)
             }
+            .foregroundStyle(Theme.primaryText)
             .padding(28)
-            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
     }
+}
 
-    private func process(_ image: UIImage) {
-        isProcessing = true
-        errorMessage = nil
-        Task {
-            do {
-                result = try await processor.process(image, spec: spec, replaceBackground: replaceBackground)
-            } catch {
-                errorMessage = error.localizedDescription
-            }
-            isProcessing = false
+extension View {
+    /// Says why a photo could not be made.
+    func processingAlert(_ session: PhotoSession) -> some View {
+        alert("Couldn't Process Photo", isPresented: Binding(
+            get: { session.errorMessage != nil },
+            set: { if !$0 { session.errorMessage = nil } }
+        )) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(session.errorMessage ?? "")
         }
-    }
-
-    private func reset() {
-        sourceImage = nil
-        result = nil
     }
 }
 
@@ -242,7 +248,7 @@ struct BackgroundToggle: View {
                 Label("\(spec.country) does not accept digitally altered photos. An edited background may be rejected.",
                       systemImage: "exclamationmark.triangle.fill")
                     .font(.caption.weight(.medium))
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Theme.accent)
             }
         }
         .padding(14)

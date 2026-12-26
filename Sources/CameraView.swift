@@ -3,12 +3,13 @@ import SwiftUI
 
 /// UIKit preview layer bridged into SwiftUI.
 struct CameraPreview: UIViewRepresentable {
-    let session: AVCaptureSession
+    let camera: CameraManager
 
     func makeUIView(context: Context) -> PreviewView {
         let view = PreviewView()
-        view.videoPreviewLayer.session = session
+        view.videoPreviewLayer.session = camera.session
         view.videoPreviewLayer.videoGravity = .resizeAspectFill
+        camera.previewLayer = view.videoPreviewLayer
         return view
     }
 
@@ -35,7 +36,7 @@ struct CaptureView: View {
 
             switch camera.status {
             case .configured:
-                CameraPreview(session: camera.session)
+                CameraPreview(camera: camera)
                     .ignoresSafeArea()
                 guideOverlay
                 controls
@@ -57,8 +58,9 @@ struct CaptureView: View {
 
     private var guideOverlay: some View {
         GeometryReader { geo in
-            let ovalWidth = geo.size.width * 0.62
-            let ovalHeight = ovalWidth * 1.3
+            // Sized by the width on iPhone; on the wider iPad screen, by the height.
+            let ovalHeight = min(geo.size.width * 0.62 * 1.3, geo.size.height * 0.46)
+            let ovalWidth = ovalHeight / 1.3
             ZStack {
                 Ellipse()
                     .strokeBorder(camera.guidance.ready ? Color.green : .white.opacity(0.9), lineWidth: camera.guidance.ready ? 5 : 3)

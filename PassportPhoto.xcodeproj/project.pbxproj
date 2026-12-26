@@ -8,32 +8,68 @@
 
 /* Begin PBXBuildFile section */
 		10A7D8AAC05EBFBAD691D72E /* LiveFaceCoach.swift in Sources */ = {isa = PBXBuildFile; fileRef = 207500AD2634830AE6737A97 /* LiveFaceCoach.swift */; };
+		18D55C4C4C61A6BB85C1FDC2 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13E0B67D5EDE3FA482112687 /* PrivacyInfo.xcprivacy */; };
+		4DF6FAE65A3BE902CEC2D8D2 /* PhotosView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80F7B0E04B67979C60CDF7FE /* PhotosView.swift */; };
 		595B98EEA005EC7C49FA6909 /* PhotoCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35320504C7F0E54B87E6C2FB /* PhotoCheck.swift */; };
+		630681C9D15ABA5D72814989 /* PhotoEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD1303A4B4B3EC45AA180016 /* PhotoEditorView.swift */; };
 		64BAA22CE675A15F54CFCC55 /* PassportPhotoProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AC154DABF4BC20099DDF3E9 /* PassportPhotoProcessor.swift */; };
 		91B8F2196583E56A3617937A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F4296B5D60B5AB568E6F6ABC /* Assets.xcassets */; };
 		99D876C641788F92836D46D3 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB280B33B20166254942D023 /* Theme.swift */; };
 		9F82085552CE760BFC9F6A2D /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F72BEBB779AA2A8C5225C68C /* ContentView.swift */; };
 		9F9788FCD3E96BD0BC983977 /* PhotoSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24771915A395A3574187E33E /* PhotoSpec.swift */; };
+		A839735A38251EA7C562EFC6 /* WalkthroughTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A19B6E1B48A8718088B029A /* WalkthroughTests.swift */; };
 		AAC05D4826F15903E1FCD902 /* HeroBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8D16C48862281AC98C45765 /* HeroBanner.swift */; };
 		AF75ECD85DD216ECC28A7874 /* CameraManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD5FCEE98AD248F3FACCA919 /* CameraManager.swift */; };
 		C07A6002E02C50AE9219C9EC /* PrintSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDCAFE1682BD645A6E63CD6E /* PrintSheet.swift */; };
+		C5E7E4AD7DBB44E0E7DD504A /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43E613F249BCEE13925158A9 /* SettingsView.swift */; };
+		C62A4A14746A3846244A8A88 /* PhotoEdits.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FE176BA74485029D87C76D1 /* PhotoEdits.swift */; };
+		CD96E6EEAA7A7BA819E36877 /* PhotoSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2D7797C28FCAC43087D44DC /* PhotoSession.swift */; };
 		CF6307A1F5C6164E82E61E91 /* PassportPhotoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC2F70572D6AFFD3496CCFBE /* PassportPhotoApp.swift */; };
+		D4969611B7F3098DA4FAE90E /* PhotoLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100FCE0DE7FE6B659BF22B69 /* PhotoLibrary.swift */; };
+		DC0AB24DC40224A393EA3DA9 /* StoreScreenshots.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FC74326A7731571BB7AB213 /* StoreScreenshots.swift */; };
 		E4FBF68509A798CAD96DAD74 /* ResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23CF24A7196D628D39D331E2 /* ResultView.swift */; };
 		E5F03CEB0B62401BBE8D1792 /* FeedbackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D55A8C38FA1B5723B9C9814B /* FeedbackView.swift */; };
+		E873B94132DF7911848836A7 /* PhotoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50588DB8C7B06AA45D3FC75E /* PhotoTests.swift */; };
 		EECDD3DFD8D2A457D02A15AB /* CameraView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D9073FA1988D8844EE23D3D /* CameraView.swift */; };
-		EF84F63E65ED0F9868A0FE31 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5024EB9570D6231DFD5C4B9A /* AboutView.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		D48D3437C3414383110FACD1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 99D158FA1ABF3E583754B1EF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 29F47406801499611054EE58;
+			remoteInfo = PassportPhoto;
+		};
+		DB96F6BABF6E79B70347BF95 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 99D158FA1ABF3E583754B1EF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 29F47406801499611054EE58;
+			remoteInfo = PassportPhoto;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		0DC4561A56729C61DCC707BD /* PassportPhotoTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PassportPhotoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		100FCE0DE7FE6B659BF22B69 /* PhotoLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibrary.swift; sourceTree = "<group>"; };
+		13E0B67D5EDE3FA482112687 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		207500AD2634830AE6737A97 /* LiveFaceCoach.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveFaceCoach.swift; sourceTree = "<group>"; };
 		23CF24A7196D628D39D331E2 /* ResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultView.swift; sourceTree = "<group>"; };
 		24771915A395A3574187E33E /* PhotoSpec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoSpec.swift; sourceTree = "<group>"; };
+		2FE176BA74485029D87C76D1 /* PhotoEdits.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoEdits.swift; sourceTree = "<group>"; };
 		35320504C7F0E54B87E6C2FB /* PhotoCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoCheck.swift; sourceTree = "<group>"; };
 		3AC154DABF4BC20099DDF3E9 /* PassportPhotoProcessor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassportPhotoProcessor.swift; sourceTree = "<group>"; };
-		5024EB9570D6231DFD5C4B9A /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		43E613F249BCEE13925158A9 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		4A19B6E1B48A8718088B029A /* WalkthroughTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalkthroughTests.swift; sourceTree = "<group>"; };
+		4FC74326A7731571BB7AB213 /* StoreScreenshots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreScreenshots.swift; sourceTree = "<group>"; };
+		50588DB8C7B06AA45D3FC75E /* PhotoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoTests.swift; sourceTree = "<group>"; };
 		53812B7F18A46BB0220BF323 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		7D9073FA1988D8844EE23D3D /* CameraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraView.swift; sourceTree = "<group>"; };
+		80F7B0E04B67979C60CDF7FE /* PhotosView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotosView.swift; sourceTree = "<group>"; };
+		8722E946103B75CC9C9AB7FF /* PassportPhotoUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PassportPhotoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		AC2F70572D6AFFD3496CCFBE /* PassportPhotoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassportPhotoApp.swift; sourceTree = "<group>"; };
+		B2D7797C28FCAC43087D44DC /* PhotoSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoSession.swift; sourceTree = "<group>"; };
 		BB280B33B20166254942D023 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		CD5FCEE98AD248F3FACCA919 /* CameraManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraManager.swift; sourceTree = "<group>"; };
 		D55A8C38FA1B5723B9C9814B /* FeedbackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackView.swift; sourceTree = "<group>"; };
@@ -42,9 +78,27 @@
 		E8D16C48862281AC98C45765 /* HeroBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroBanner.swift; sourceTree = "<group>"; };
 		F4296B5D60B5AB568E6F6ABC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F72BEBB779AA2A8C5225C68C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		FD1303A4B4B3EC45AA180016 /* PhotoEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoEditorView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		1A9BD8E06E574AB9CE917D0D /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				4FC74326A7731571BB7AB213 /* StoreScreenshots.swift */,
+				4A19B6E1B48A8718088B029A /* WalkthroughTests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		2B158D026561F40E43229DFA /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				50588DB8C7B06AA45D3FC75E /* PhotoTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
 		42A5EF90F970F3EB8AFE8C19 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
@@ -58,6 +112,8 @@
 			children = (
 				42A5EF90F970F3EB8AFE8C19 /* Resources */,
 				8346F9285631A624AFF2CF5C /* Sources */,
+				2B158D026561F40E43229DFA /* Tests */,
+				1A9BD8E06E574AB9CE917D0D /* UITests */,
 				AF0F8303CC6CA25502917892 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -65,7 +121,6 @@
 		8346F9285631A624AFF2CF5C /* Sources */ = {
 			isa = PBXGroup;
 			children = (
-				5024EB9570D6231DFD5C4B9A /* AboutView.swift */,
 				CD5FCEE98AD248F3FACCA919 /* CameraManager.swift */,
 				7D9073FA1988D8844EE23D3D /* CameraView.swift */,
 				F72BEBB779AA2A8C5225C68C /* ContentView.swift */,
@@ -76,9 +131,16 @@
 				AC2F70572D6AFFD3496CCFBE /* PassportPhotoApp.swift */,
 				3AC154DABF4BC20099DDF3E9 /* PassportPhotoProcessor.swift */,
 				35320504C7F0E54B87E6C2FB /* PhotoCheck.swift */,
+				FD1303A4B4B3EC45AA180016 /* PhotoEditorView.swift */,
+				2FE176BA74485029D87C76D1 /* PhotoEdits.swift */,
+				100FCE0DE7FE6B659BF22B69 /* PhotoLibrary.swift */,
+				B2D7797C28FCAC43087D44DC /* PhotoSession.swift */,
 				24771915A395A3574187E33E /* PhotoSpec.swift */,
+				80F7B0E04B67979C60CDF7FE /* PhotosView.swift */,
 				DDCAFE1682BD645A6E63CD6E /* PrintSheet.swift */,
+				13E0B67D5EDE3FA482112687 /* PrivacyInfo.xcprivacy */,
 				23CF24A7196D628D39D331E2 /* ResultView.swift */,
+				43E613F249BCEE13925158A9 /* SettingsView.swift */,
 				BB280B33B20166254942D023 /* Theme.swift */,
 			);
 			path = Sources;
@@ -88,6 +150,8 @@
 			isa = PBXGroup;
 			children = (
 				D7C38F5324C264A9572E9A68 /* PassportPhoto.app */,
+				0DC4561A56729C61DCC707BD /* PassportPhotoTests.xctest */,
+				8722E946103B75CC9C9AB7FF /* PassportPhotoUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -95,6 +159,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		187FE3AEA984F395EBDD1F7F /* PassportPhotoTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 61E75D6CCDF902BDF4F4BF59 /* Build configuration list for PBXNativeTarget "PassportPhotoTests" */;
+			buildPhases = (
+				443D95D2F8B96C212635CA90 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				677D89C049C46E1B872D9DCE /* PBXTargetDependency */,
+			);
+			name = PassportPhotoTests;
+			packageProductDependencies = (
+			);
+			productName = PassportPhotoTests;
+			productReference = 0DC4561A56729C61DCC707BD /* PassportPhotoTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		29F47406801499611054EE58 /* PassportPhoto */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = A87998F545B5B936D85085EB /* Build configuration list for PBXNativeTarget "PassportPhoto" */;
@@ -113,6 +195,24 @@
 			productReference = D7C38F5324C264A9572E9A68 /* PassportPhoto.app */;
 			productType = "com.apple.product-type.application";
 		};
+		D3674A5848ABFD9ECCD5F5B5 /* PassportPhotoUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8680514B6D878E945696DDF4 /* Build configuration list for PBXNativeTarget "PassportPhotoUITests" */;
+			buildPhases = (
+				8FBB8B1AA1C867AD2ECE6C64 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				559DD61468E3C1ACE70BA6CF /* PBXTargetDependency */,
+			);
+			name = PassportPhotoUITests;
+			packageProductDependencies = (
+			);
+			productName = PassportPhotoUITests;
+			productReference = 8722E946103B75CC9C9AB7FF /* PassportPhotoUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -122,9 +222,16 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					187FE3AEA984F395EBDD1F7F = {
+						DevelopmentTeam = GU9WTSTX9M;
+					};
 					29F47406801499611054EE58 = {
 						DevelopmentTeam = GU9WTSTX9M;
 						ProvisioningStyle = Automatic;
+					};
+					D3674A5848ABFD9ECCD5F5B5 = {
+						DevelopmentTeam = GU9WTSTX9M;
+						TestTargetID = 29F47406801499611054EE58;
 					};
 				};
 			};
@@ -143,6 +250,8 @@
 			projectRoot = "";
 			targets = (
 				29F47406801499611054EE58 /* PassportPhoto */,
+				187FE3AEA984F395EBDD1F7F /* PassportPhotoTests */,
+				D3674A5848ABFD9ECCD5F5B5 /* PassportPhotoUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -153,17 +262,34 @@
 			buildActionMask = 2147483647;
 			files = (
 				91B8F2196583E56A3617937A /* Assets.xcassets in Resources */,
+				18D55C4C4C61A6BB85C1FDC2 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		443D95D2F8B96C212635CA90 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E873B94132DF7911848836A7 /* PhotoTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8FBB8B1AA1C867AD2ECE6C64 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DC0AB24DC40224A393EA3DA9 /* StoreScreenshots.swift in Sources */,
+				A839735A38251EA7C562EFC6 /* WalkthroughTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		B63450DC74AFA53B39360061 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				EF84F63E65ED0F9868A0FE31 /* AboutView.swift in Sources */,
 				AF75ECD85DD216ECC28A7874 /* CameraManager.swift in Sources */,
 				EECDD3DFD8D2A457D02A15AB /* CameraView.swift in Sources */,
 				9F82085552CE760BFC9F6A2D /* ContentView.swift in Sources */,
@@ -173,16 +299,52 @@
 				CF6307A1F5C6164E82E61E91 /* PassportPhotoApp.swift in Sources */,
 				64BAA22CE675A15F54CFCC55 /* PassportPhotoProcessor.swift in Sources */,
 				595B98EEA005EC7C49FA6909 /* PhotoCheck.swift in Sources */,
+				630681C9D15ABA5D72814989 /* PhotoEditorView.swift in Sources */,
+				C62A4A14746A3846244A8A88 /* PhotoEdits.swift in Sources */,
+				D4969611B7F3098DA4FAE90E /* PhotoLibrary.swift in Sources */,
+				CD96E6EEAA7A7BA819E36877 /* PhotoSession.swift in Sources */,
 				9F9788FCD3E96BD0BC983977 /* PhotoSpec.swift in Sources */,
+				4DF6FAE65A3BE902CEC2D8D2 /* PhotosView.swift in Sources */,
 				C07A6002E02C50AE9219C9EC /* PrintSheet.swift in Sources */,
 				E4FBF68509A798CAD96DAD74 /* ResultView.swift in Sources */,
+				C5E7E4AD7DBB44E0E7DD504A /* SettingsView.swift in Sources */,
 				99D876C641788F92836D46D3 /* Theme.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		559DD61468E3C1ACE70BA6CF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 29F47406801499611054EE58 /* PassportPhoto */;
+			targetProxy = DB96F6BABF6E79B70347BF95 /* PBXContainerItemProxy */;
+		};
+		677D89C049C46E1B872D9DCE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 29F47406801499611054EE58 /* PassportPhoto */;
+			targetProxy = D48D3437C3414383110FACD1 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		3B5FB0060B1B7D906BBB1BD3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.alfredang.PassportPhotoUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PassportPhoto;
+			};
+			name = Release;
+		};
 		41F56635980FC06154F9CF20 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -217,7 +379,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 7;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = GU9WTSTX9M;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -238,7 +400,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.3.0;
+				MARKETING_VERSION = 1.4.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -247,6 +409,23 @@
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		444076E42A7A1E2F02444377 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.alfredang.PassportPhotoTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PassportPhoto.app/PassportPhoto";
 			};
 			name = Debug;
 		};
@@ -266,9 +445,26 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.alfredang.passportphoto;
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
+		};
+		8C8D72D534C6970DFC3EA021 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.alfredang.PassportPhotoUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PassportPhoto;
+			};
+			name = Debug;
 		};
 		8F9189EFE9C3E83961BE4B63 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -286,9 +482,26 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.alfredang.passportphoto;
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
+		};
+		AF7A31AFE7F41C2CAA2894B6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.alfredang.PassportPhotoTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PassportPhoto.app/PassportPhoto";
+			};
+			name = Release;
 		};
 		FBDC89C60718868961AEF4BC /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -324,7 +537,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 7;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = GU9WTSTX9M;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -339,7 +552,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.3.0;
+				MARKETING_VERSION = 1.4.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -353,6 +566,24 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		61E75D6CCDF902BDF4F4BF59 /* Build configuration list for PBXNativeTarget "PassportPhotoTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				444076E42A7A1E2F02444377 /* Debug */,
+				AF7A31AFE7F41C2CAA2894B6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8680514B6D878E945696DDF4 /* Build configuration list for PBXNativeTarget "PassportPhotoUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8C8D72D534C6970DFC3EA021 /* Debug */,
+				3B5FB0060B1B7D906BBB1BD3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		A87998F545B5B936D85085EB /* Build configuration list for PBXNativeTarget "PassportPhoto" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

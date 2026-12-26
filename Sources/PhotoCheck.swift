@@ -134,6 +134,7 @@ enum PhotoChecker {
                        output: CGImage,
                        spec: PhotoSpec,
                        replacedBackground: Bool,
+                       edits: PhotoEdits = PhotoEdits(),
                        cropRect: CGRect,
                        placedRect: CGRect) -> [PhotoCheck] {
         var list: [PhotoCheck] = []
@@ -148,9 +149,16 @@ enum PhotoChecker {
                     detail: "\(spec.country) does not accept digitally altered photos. Turn off \"Replace background with white\" and use a photo taken against a \(spec.backgroundRule) wall.",
                     status: .fail))
             }
-        } else {
+        } else if edits.filter == .original {
             list.append(PhotoCheck(id: "edit", title: "No digital edits",
                 detail: "Your photo is only cropped and resized.", status: .pass))
+        }
+        if edits.filter != .original {
+            list.append(PhotoCheck(id: "filter", title: "\(edits.filter.title) filter applied",
+                detail: spec.allowsBackgroundReplacement
+                    ? "Passport offices expect natural colours. Use the Original filter to be safe."
+                    : "\(spec.country) does not accept digitally altered photos. Use the Original filter.",
+                status: spec.allowsBackgroundReplacement ? .warn : .fail))
         }
 
         // One face.
@@ -193,14 +201,23 @@ enum PhotoChecker {
 
         // Framing and resolution.
         let sourceBounds = CGRect(x: 0, y: 0, width: source.width, height: source.height)
-        let outside = !sourceBounds.insetBy(dx: -2, dy: -2).contains(cropRect)
+        let used = edits.changesCrop ? placedRect : cropRect
+        let outside = !sourceBounds.insetBy(dx: -2, dy: -2).contains(used)
         let shifted = abs(placedRect.minY - cropRect.minY) > cropRect.height * 0.04
             || abs(placedRect.minX - cropRect.minX) > cropRect.width * 0.04
-        if !replacedBackground && (outside || shifted) {
+        let resized = abs(placedRect.height / cropRect.height - 1) > 0.1
+        if edits.changesCrop && !replacedBackground && outside {
+            list.append(PhotoCheck(id: "frame", title: "Photo doesn't fill the frame",
+                detail: "Zoom in or move the photo in Edit so there is no blank edge.", status: .warn))
+        } else if edits.changesCrop && (resized || shifted) {
+            list.append(PhotoCheck(id: "frame", title: "Head size or position changed",
+                detail: "The automatic crop follows \(spec.country) rules. Tap Reset crop in Edit to go back to it.",
+                status: .warn))
+        } else if !edits.changesCrop && !replacedBackground && (outside || shifted) {
             list.append(PhotoCheck(id: "frame", title: "Not enough space around your head",
                 detail: "Step back from the camera so your head and the top of your shoulders fit with space above.",
                 status: .warn))
-        } else if cropRect.height < spec.pixelSize.height * 0.7 {
+        } else if used.height < spec.pixelSize.height * 0.7 {
             list.append(PhotoCheck(id: "frame", title: "Low resolution",
                 detail: "Move closer or use a sharper photo so it prints clearly.", status: .warn))
         } else {

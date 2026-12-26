@@ -18,6 +18,8 @@ final class LiveFaceCoach: NSObject, AVCaptureVideoDataOutputSampleBufferDelegat
     var onGuidance: ((CaptureGuidance) -> Void)?
     /// Which camera is active; set by the camera manager when it switches.
     var position: AVCaptureDevice.Position = .front
+    /// How far to turn the frames so they are upright on screen; set by the camera manager.
+    var rotationAngle: CGFloat = 90
 
     private var lastRun = Date.distantPast
     private var lastGuidance: CaptureGuidance?
@@ -29,8 +31,7 @@ final class LiveFaceCoach: NSObject, AVCaptureVideoDataOutputSampleBufferDelegat
               let pixelBuffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
         lastRun = now
 
-        // Portrait phone: frames arrive in landscape, so rotate (and mirror for the front camera).
-        let orientation: CGImagePropertyOrientation = position == .front ? .leftMirrored : .right
+        let orientation = Self.orientation(angle: rotationAngle, mirrored: position == .front)
         let request = VNDetectFaceRectanglesRequest()
         let handler = VNImageRequestHandler(cvPixelBuffer: pixelBuffer, orientation: orientation, options: [:])
         try? handler.perform([request])
@@ -39,6 +40,16 @@ final class LiveFaceCoach: NSObject, AVCaptureVideoDataOutputSampleBufferDelegat
         guard guidance != lastGuidance else { return }
         lastGuidance = guidance
         DispatchQueue.main.async { [weak self] in self?.onGuidance?(guidance) }
+    }
+
+    /// Frames arrive as the sensor sees them, so they are rotated (and mirrored for the front camera).
+    static func orientation(angle: CGFloat, mirrored: Bool) -> CGImagePropertyOrientation {
+        switch Int(angle.rounded()) {
+        case 0: return mirrored ? .upMirrored : .up
+        case 180: return mirrored ? .downMirrored : .down
+        case 270: return mirrored ? .rightMirrored : .left
+        default: return mirrored ? .leftMirrored : .right
+        }
     }
 
     /// Turns the detected faces into a hint. Coordinates are normalised, origin bottom-left.

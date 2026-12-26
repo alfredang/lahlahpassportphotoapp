@@ -17,51 +17,65 @@ enum ProcessingError: LocalizedError {
     }
 }
 
+/// A photo ready to crop: the source, the image to draw and the face found in it.
+struct PreparedPhoto {
+    let source: CGImage
+    /// The source itself, or the person on a transparent background.
+    let image: CGImage
+    let face: FaceInfo
+    let replacedBackground: Bool
+}
+
 /// Turns an arbitrary selfie into a compliant passport photo:
 /// 1. Isolates the person with a Vision foreground mask (removes background + distractors).
-/// 2. Composites the person onto a pure white background.
-/// 3. Crops & scales around the detected face to the chosen spec at 300 DPI.
+/// 2. Crops & scales around the detected face to the chosen spec at 300 DPI, with the user's edits.
+/// 3. Places the person on a pure white background.
 ///
-/// With `replaceBackground` off, steps 1–2 are skipped and the original pixels are kept
+/// With `replaceBackground` off, step 1 is skipped and the original pixels are kept
 /// (for photos already taken against a plain white wall, and for countries such as the US,
 /// UK and Singapore that do not accept digitally altered photos).
 ///
 /// Every result carries a photo check (pose, expression, framing, lighting, background).
 struct PassportPhotoProcessor {
-    private let ciContext = CIContext(options: [.useSoftwareRenderer: false])
+    private static let ciContext = CIContext(options: [.useSoftwareRenderer: false])
 
-    func process(_ input: UIImage, spec: PhotoSpec, replaceBackground: Bool = true) async throws -> ProcessedPhoto {
+    /// The slow part: finds the face and, if asked, cuts the person out. Reused while the user edits.
+    func prepare(_ input: UIImage, replaceBackground: Bool) async throws -> PreparedPhoto {
         try await Task.detached(priority: .userInitiated) {
-            try Self.run(input, spec: spec, replaceBackground: replaceBackground, context: ciContext)
+            guard let source = input.normalizedUp()?.cgImage else { throw ProcessingError.invalidImage }
+            let face = FaceInfo.detect(in: source)
+            let image = replaceBackground ? try Self.cutOutPerson(from: source) : source
+            return PreparedPhoto(source: source, image: image, face: face, replacedBackground: replaceBackground)
         }.value
     }
 
-    private static func run(_ input: UIImage, spec: PhotoSpec, replaceBackground: Bool, context: CIContext) throws -> ProcessedPhoto {
-        // 1. Normalize orientation to .up so all coordinate math is straightforward.
-        guard let normalized = input.normalizedUp(),
-              let cgImage = normalized.cgImage else {
-            throw ProcessingError.invalidImage
-        }
+    /// The finished photo with its checks.
+    func finish(_ prepared: PreparedPhoto, spec: PhotoSpec, edits: PhotoEdits = PhotoEdits()) async -> ProcessedPhoto {
+        await Task.detached(priority: .userInitiated) {
+            let photo = Self.render(prepared, spec: spec, edits: edits)
+            guard let output = photo.cgImage else { return ProcessedPhoto(image: photo, checks: []) }
+            let crop = Self.automaticCrop(prepared, spec: spec)
+            let checks = PhotoChecker.checks(
+                face: prepared.face, source: prepared.source, output: output, spec: spec,
+                replacedBackground: prepared.replacedBackground, edits: edits,
+                cropRect: crop.ideal, placedRect: edits.cropRect(from: crop.placed))
+            return ProcessedPhoto(image: photo, checks: checks)
+        }.value
+    }
+
+    /// The crop that meets the country's head size and eye line (`ideal`), and the one used (`placed`),
+    /// which is shifted to stay inside the photo when the original background is kept.
+    static func automaticCrop(_ prepared: PreparedPhoto, spec: PhotoSpec) -> (ideal: CGRect, placed: CGRect) {
+        let size = CGSize(width: prepared.source.width, height: prepared.source.height)
+        let ideal = faceAwareCropRect(face: prepared.face, imageSize: size, spec: spec)
+        return (ideal, prepared.replacedBackground ? ideal : clampedInside(ideal, imageSize: size))
+    }
+
+    /// Vision foreground mask: the person on a transparent background.
+    private static func cutOutPerson(from cgImage: CGImage) throws -> CGImage {
         let ciImage = CIImage(cgImage: cgImage)
         let extent = ciImage.extent
-        let W = extent.width
-        let H = extent.height
-        let size = CGSize(width: W, height: H)
-
-        // Face, pose and landmarks: used for the crop and for the photo check.
-        let face = FaceInfo.detect(in: cgImage)
-        let cropRect = faceAwareCropRect(face: face, imageSize: size, spec: spec)
-
-        // Keep the original background: crop and scale only (no digital edits).
-        if !replaceBackground {
-            let placed = clampedInside(cropRect, imageSize: size)
-            let photo = renderFinal(from: UIImage(cgImage: cgImage), cropRect: placed, spec: spec)
-            return finish(photo, face: face, source: cgImage, spec: spec, replaced: false, crop: cropRect, placed: placed)
-        }
-
         let handler = VNImageRequestHandler(cgImage: cgImage, orientation: .up, options: [:])
-
-        // 2. Foreground person mask (background / clutter removal).
         let maskRequest = VNGenerateForegroundInstanceMaskRequest()
         try handler.perform([maskRequest])
         guard let maskResult = maskRequest.results?.first,
@@ -81,8 +95,8 @@ struct PassportPhotoProcessor {
         var maskCI = CIImage(cvPixelBuffer: maskBuffer)
         // Match the mask extent to the source image extent.
         if maskCI.extent.size != extent.size {
-            let sx = W / maskCI.extent.width
-            let sy = H / maskCI.extent.height
+            let sx = extent.width / maskCI.extent.width
+            let sy = extent.height / maskCI.extent.height
             maskCI = maskCI.transformed(by: CGAffineTransform(scaleX: sx, y: sy))
         }
         // Soften the mask edge slightly for a clean, natural cut-out.
@@ -90,28 +104,14 @@ struct PassportPhotoProcessor {
             .applyingFilter("CIGaussianBlur", parameters: [kCIInputRadiusKey: 1.2])
             .cropped(to: extent)
 
-        // 3. Composite person over solid white.
-        let whiteBackground = CIImage(color: .white).cropped(to: extent)
-        let composited = ciImage.applyingFilter("CIBlendWithMask", parameters: [
-            kCIInputBackgroundImageKey: whiteBackground,
+        let cutOut = ciImage.applyingFilter("CIBlendWithMask", parameters: [
+            kCIInputBackgroundImageKey: CIImage(color: .clear).cropped(to: extent),
             kCIInputMaskImageKey: softMask
         ])
-
-        guard let compositedCG = context.createCGImage(composited, from: extent) else {
+        guard let result = ciContext.createCGImage(cutOut, from: extent) else {
             throw ProcessingError.maskFailed
         }
-
-        // 4. Render the final fixed-size photo, padding with white where needed.
-        let photo = renderFinal(from: UIImage(cgImage: compositedCG), cropRect: cropRect, spec: spec)
-        return finish(photo, face: face, source: cgImage, spec: spec, replaced: true, crop: cropRect, placed: cropRect)
-    }
-
-    private static func finish(_ photo: UIImage, face: FaceInfo, source: CGImage, spec: PhotoSpec,
-                               replaced: Bool, crop: CGRect, placed: CGRect) -> ProcessedPhoto {
-        guard let out = photo.cgImage else { return ProcessedPhoto(image: photo, checks: []) }
-        let checks = PhotoChecker.checks(face: face, source: source, output: out, spec: spec,
-                                         replacedBackground: replaced, cropRect: crop, placedRect: placed)
-        return ProcessedPhoto(image: photo, checks: checks)
+        return result
     }
 
     /// Computes the crop rectangle in TOP-LEFT pixel coordinates.
@@ -162,29 +162,53 @@ struct PassportPhotoProcessor {
         return CGRect(x: (W - cropW) / 2, y: (H - cropH) / 2, width: cropW, height: cropH)
     }
 
-    /// Draws the composited image into a fixed-size white canvas so the crop rect maps to the full output.
-    private static func renderFinal(from image: UIImage, cropRect: CGRect, spec: PhotoSpec) -> UIImage {
-        let outSize = spec.pixelSize
+    /// Draws the photo on a white canvas of the exact output size: automatic crop, then the
+    /// user's zoom, position and straightening, then the filter. The white stays white.
+    static func render(_ prepared: PreparedPhoto, spec: PhotoSpec, edits: PhotoEdits) -> UIImage {
+        let crop = automaticCrop(prepared, spec: spec).placed
+        let size = spec.pixelSize
+        let bounds = CGRect(origin: .zero, size: size)
+        let scale = size.height / crop.height
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1
+        format.opaque = false
+
+        let person = UIGraphicsImageRenderer(size: size, format: format).image { ctx in
+            let cg = ctx.cgContext
+            cg.interpolationQuality = .high
+            cg.translateBy(x: size.width / 2 + edits.offsetX * size.width * edits.zoom,
+                           y: size.height / 2 + edits.offsetY * size.height * edits.zoom)
+            cg.rotate(by: edits.straighten * .pi / 180)
+            cg.scaleBy(x: edits.zoom, y: edits.zoom)
+            UIImage(cgImage: prepared.image).draw(in: CGRect(
+                x: -crop.midX * scale, y: -crop.midY * scale,
+                width: CGFloat(prepared.image.width) * scale, height: CGFloat(prepared.image.height) * scale))
+        }
+        let filtered = person.cgImage.map { UIImage(cgImage: edits.filter.apply(to: $0)) } ?? person
+
         format.opaque = true
-
-        let renderer = UIGraphicsImageRenderer(size: outSize, format: format)
-        return renderer.image { ctx in
+        return UIGraphicsImageRenderer(size: size, format: format).image { ctx in
             UIColor.white.setFill()
-            ctx.fill(CGRect(origin: .zero, size: outSize))
-
-            let scale = outSize.height / cropRect.height
-            let drawW = image.size.width * scale
-            let drawH = image.size.height * scale
-            let drawX = -cropRect.minX * scale
-            let drawY = -cropRect.minY * scale
-            image.draw(in: CGRect(x: drawX, y: drawY, width: drawW, height: drawH))
+            ctx.fill(bounds)
+            filtered.draw(in: bounds)
         }
     }
 }
 
 extension UIImage {
+    /// Limits the longest side to `maxSide` pixels, upright, so photos kept in the app stay small.
+    func limited(to maxSide: CGFloat) -> UIImage {
+        let pixels = CGSize(width: size.width * scale, height: size.height * scale)
+        let ratio = min(1, maxSide / max(pixels.width, pixels.height, 1))
+        guard ratio < 1 else { return normalizedUp() ?? self }
+        let target = CGSize(width: (pixels.width * ratio).rounded(), height: (pixels.height * ratio).rounded())
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        return UIGraphicsImageRenderer(size: target, format: format).image { _ in
+            draw(in: CGRect(origin: .zero, size: target))
+        }
+    }
+
     /// Redraws the image with orientation baked in so `cgImage` is upright (.up).
     func normalizedUp() -> UIImage? {
         if imageOrientation == .up { return self }

@@ -31,7 +31,7 @@ struct HeroBanner: View {
                     .font(.title2.weight(.heavy))
                     .foregroundStyle(.white)
                     .fixedSize(horizontal: false, vertical: true)
-                Text("Checked against official rules. Printed on 4×6. All on your phone.")
+                Text("Checked against official rules. Printed on 4×6. All on your \(UIDevice.current.userInterfaceIdiom == .pad ? "iPad" : "phone").")
                     .font(.subheadline)
                     .foregroundStyle(.white.opacity(0.88))
                     .fixedSize(horizontal: false, vertical: true)
@@ -41,7 +41,7 @@ struct HeroBanner: View {
         .padding(.vertical, 22)
         .padding(.horizontal, 18)
         .background(
-            LinearGradient(colors: [Color(red: 0.0, green: 0.42, blue: 0.95), Color(red: 0.36, green: 0.27, blue: 0.93)],
+            LinearGradient(colors: [Color(red: 0.91, green: 0.455, blue: 0.231), Color(red: 0.62, green: 0.24, blue: 0.06)],
                            startPoint: .topLeading, endPoint: .bottomTrailing),
             in: RoundedRectangle(cornerRadius: Theme.cornerRadius, style: .continuous)
         )
@@ -101,6 +101,23 @@ struct MockPassportPhoto: View {
         }
     }
 }
+
+#if DEBUG
+/// A drawn portrait for tests and store screenshots, so no real person's photo is needed.
+/// Used once per launch, when PASSPORT_DEMO is set.
+@MainActor
+enum DemoPortrait {
+    private static var used = false
+
+    static func takeOnce() -> UIImage? {
+        guard !used, ProcessInfo.processInfo.environment["PASSPORT_DEMO"] != nil else { return nil }
+        used = true
+        let renderer = ImageRenderer(content: MockPassportPhoto().frame(width: 900, height: 1200))
+        renderer.scale = 1
+        return renderer.uiImage
+    }
+}
+#endif
 
 #Preview {
     HeroBanner().padding()
